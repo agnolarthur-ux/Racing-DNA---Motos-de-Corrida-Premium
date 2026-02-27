@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racing DNA - Motos de Corrida Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Bebas+Neue&family=Roboto+Mono:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #C8102E;
+            --primary-foreground: #FFFFFF;
+            --background: #0F0F0F;
+            --foreground: #FFFFFF;
+            --accent: #C8102E;
+            --yellow: #FFFF00;
+            --orange: #FF4D00;
+            --gray-dark: #1a1a1a;
+            --gray-medium: #333333;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Tipografia */
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .font-heading {
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .font-subheading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        /* Efeitos Neon */
+        .glow-red {
+            text-shadow: 0 0 10px rgba(200, 16, 46, 0.8), 0 0 20px rgba(200, 16, 46, 0.5);
+        }
+
+        .glow-yellow {
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.8), 0 0 20px rgba(255, 255, 0, 0.5);
+        }
+
+        .glow-orange {
+            text-shadow: 0 0 10px rgba(255, 77, 0, 0.8), 0 0 20px rgba(255, 77, 0, 0.5);
+        }
+
+        .neon-border {
+            border: 2px solid #C8102E;
+            box-shadow: 0 0 10px rgba(200, 16, 46, 0.5), inset 0 0 10px rgba(200, 16, 46, 0.2);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(200, 16, 46, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(200, 16, 46, 0.8);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/hero-background-ShqYzGjwBR8gsB9r3Cunfe.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 .racing {
+            display: block;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero h1 .dna {
+            display: block;
+            background: linear-gradient(90deg, #C8102E, #FFFF00, #FF4D00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #ccc;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-meta {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--yellow);
+            margin-bottom: 40px;
+            letter-spacing: 0.1em;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Roboto Mono', monospace;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #a00824;
+            box-shadow: 0 0 20px rgba(200, 16, 46, 0.8);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--yellow);
+            color: var(--yellow);
+            background-color: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 0, 0.1);
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            z-index: 2;
+        }
+
+        /* MACHINES SECTION */
+        .machines-section {
+            background-color: var(--background);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .machines-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(200, 16, 46, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+        }
+
+        .section-meta {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--yellow);
+            letter-spacing: 0.1em;
+        }
+
+        .machines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .machine-card {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .machine-card:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .machine-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .machine-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.6), transparent);
+            z-index: 1;
+        }
+
+        .machine-card:hover::after {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(200, 16, 46, 0.5);
+        }
+
+        .machine-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            z-index: 2;
+        }
+
+        .machine-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .machine-specs {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--yellow);
+            line-height: 1.8;
+        }
+
+        /* NEWS SECTION */
+        .news-section {
+            background-color: var(--background);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .news-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(270deg, rgba(255, 255, 0, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .news-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        }
+
+        .news-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .badge-motogp { background-color: var(--primary); color: white; }
+        .badge-worldsbk { background-color: #D4A500; color: black; }
+        .badge-endurance { background-color: var(--orange); color: white; }
+        .badge-supermoto { background-color: #9333EA; color: white; }
+        .badge-mercado { background-color: #3B82F6; color: white; }
+        .badge-tecnologia { background-color: #10B981; color: white; }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .news-card:hover .news-title {
+            color: var(--primary);
+        }
+
+        .news-date {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--yellow);
+            margin-bottom: 15px;
+        }
+
+        .news-excerpt {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .news-link {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .news-link:hover {
+            color: var(--yellow);
+            transform: translateX(5px);
+        }
+
+        /* TECHNOLOGY SECTION */
+        .technology-section {
+            background-color: var(--background);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .technology-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(200, 16, 46, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .tech-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border: 2px solid #333;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .tech-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .tech-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .tech-description {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .tech-components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .component-card {
+            padding: 30px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .component-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            transition: background 0.3s ease;
+            z-index: 1;
+        }
+
+        .component-card:hover::before {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .component-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .component-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .component-meta {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .component-description {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .brembo { border: 2px solid var(--primary); }
+        .ohlins { border: 2px solid var(--yellow); }
+        .michelin { border: 2px solid var(--orange); }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--background);
+            border-top: 2px solid var(--primary);
+            padding: 60px 20px 30px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(200, 16, 46, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 4px;
+            color: white;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #a00824;
+            box-shadow: 0 0 15px rgba(200, 16, 46, 0.6);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            md-flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            color: #666;
+            font-size: 0.85rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .machines-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                <span class="racing">RACING</span>
+                <span class="dna">DNA</span>
+            </h1>
+            <p class="hero-subtitle">Superbikes, MotoGP, Endurance, Supermoto – Paixão em duas rodas</p>
+            <p class="hero-meta">&gt; VELOCIDADE SEM LIMITES</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Conheça as Máquinas</button>
+                <button class="btn btn-secondary">Últimas Notícias</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- MACHINES SECTION -->
+    <section class="machines-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>NOSSAS <span class="highlight">MÁQUINAS</span></h2>
+                <p class="section-meta">&gt; SUPERBIKES ICÔNICAS DE COMPETIÇÃO</p>
+            </div>
+            <div class="machines-grid">
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">Ducati Panigale V4R</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 937cc | 221hp</p>
+                            <p>&gt; Itália</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">Yamaha YZF-R1</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 998cc | 200hp</p>
+                            <p>&gt; Japão</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">BMW M1000RR</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 999cc | 212hp</p>
+                            <p>&gt; Alemanha</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">Kawasaki ZX-10RR</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 998cc | 203hp</p>
+                            <p>&gt; Japão</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">Aprilia RSV4</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 1099cc | 217hp</p>
+                            <p>&gt; Itália</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="machine-card" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/machines-section-bg-Lb4UJASnFe9K6xDx5QGihh.webp');">
+                    <div class="machine-content">
+                        <h3 class="machine-name">Honda CBR1000RR-R</h3>
+                        <div class="machine-specs">
+                            <p>&gt; 999cc | 215hp</p>
+                            <p>&gt; Japão</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section class="news-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>NOTÍCIAS & <span class="highlight glow-yellow">RESULTADOS</span></h2>
+                <p class="section-meta">&gt; ÚLTIMAS ATUALIZAÇÕES DO MUNDO DO MOTOCICLISMO</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-motogp">MotoGP</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">MotoGP 2026: Ducati Domina Testes</h3>
+                        <p class="news-date">&gt; 25/02/2026</p>
+                        <p class="news-excerpt">Ducati Corse estabelece novo recorde de volta na pista de Sepang com a nova Panigale V5.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-worldsbk">WorldSBK</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Bautista Vence em Assen</h3>
+                        <p class="news-date">&gt; 24/02/2026</p>
+                        <p class="news-excerpt">Álvaro Bautista conquista vitória impressionante no circuito holandês com performance impecável.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-endurance">Endurance</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Equipe Italiana Bate Recorde</h3>
+                        <p class="news-date">&gt; 23/02/2026</p>
+                        <p class="news-excerpt">Novo recorde de volta em prova de resistência com estratégia inovadora de pit stops.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-supermoto">Supermoto</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Novo Campeão Coroado</h3>
+                        <p class="news-date">&gt; 22/02/2026</p>
+                        <p class="news-excerpt">Piloto sueco conquista título com série impressionante de vitórias consecutivas.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-mercado">Mercado</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Transferência Surpreende Paddock</h3>
+                        <p class="news-date">&gt; 21/02/2026</p>
+                        <p class="news-excerpt">Piloto lendário assina com equipe francesa com contrato de 3 anos e salário recorde.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/pilots-section-bg-DpjUvZATw9proFWxLcYS4P.webp');">
+                        <span class="news-badge badge-tecnologia">Tecnologia</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Novo Sistema de Freios</h3>
+                        <p class="news-date">&gt; 20/02/2026</p>
+                        <p class="news-excerpt">Inovação em carbono cerâmico promete reduzir tempo de frenagem em até 15%.</p>
+                        <span class="news-link">Leia Mais →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY SECTION -->
+    <section class="technology-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>TECNOLOGIA & <span class="highlight">PERFORMANCE</span></h2>
+                <p class="section-meta">&gt; INOVAÇÕES QUE DEFINEM A COMPETIÇÃO</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🌪️</div>
+                    <h3 class="tech-title">Aerodinâmica</h3>
+                    <p class="tech-description">Asas e carenagens otimizadas para máxima estabilidade em altas velocidades</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">⚙️</div>
+                    <h3 class="tech-title">Eletrônica Avançada</h3>
+                    <p class="tech-description">IMU de 6 eixos, Quickshifter, Controle de Tração e ABS adaptativo</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3 class="tech-title">Motor Turbo</h3>
+                    <p class="tech-description">Motores de até 1100cc com 220+ hp e resposta instantânea</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">🔧</div>
+                    <h3 class="tech-title">Suspensão Öhlins</h3>
+                    <p class="tech-description">Suspensão semi-ativa com ajuste em tempo real para cada curva</p>
+                </div>
+            </div>
+
+            <div class="tech-components">
+                <div class="component-card brembo" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/technology-section-bg-EqGeXK7hyZhddKaDbiU8nb.webp');">
+                    <div class="component-content">
+                        <h3 class="component-title">FREIOS BREMBO</h3>
+                        <p class="component-meta">Carbono Cerâmico de Pista</p>
+                        <p class="component-description">Frenagem máxima com dissipação térmica otimizada</p>
+                    </div>
+                </div>
+
+                <div class="component-card ohlins" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/technology-section-bg-EqGeXK7hyZhddKaDbiU8nb.webp');">
+                    <div class="component-content">
+                        <h3 class="component-title">SUSPENSÃO ÖHLINS</h3>
+                        <p class="component-meta">Ajuste Semi-Ativo</p>
+                        <p class="component-description">Resposta dinâmica para cada condição de pista</p>
+                    </div>
+                </div>
+
+                <div class="component-card michelin" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663388051832/9eLDo236R5ty86BoKNptFw/technology-section-bg-EqGeXK7hyZhddKaDbiU8nb.webp');">
+                    <div class="component-content">
+                        <h3 class="component-title">PNEUS MICHELIN</h3>
+                        <p class="component-meta">Slicks de Competição</p>
+                        <p class="component-description">Aderência máxima em todas as condições</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Racing <span style="color: var(--primary);">DNA</span></h3>
+                    <p>O seu portal para o mundo do motociclismo de competição. Notícias, análises e paixão por duas rodas.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="#machines">&gt; Máquinas</a></li>
+                        <li><a href="#news">&gt; Notícias</a></li>
+                        <li><a href="#tech">&gt; Tecnologia</a></li>
+                        <li><a href="#contact">&gt; Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Inscreva-se</h3>
+                    <p>Receba as últimas notícias e atualizações</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="seu@email.com">
+                        <button>OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Racing DNA. Feito para quem vive no limite.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">▶️</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="Email">✉️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.machine-card, .news-card, .tech-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Button interactions
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
